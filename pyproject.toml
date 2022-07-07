@@ -1,0 +1,55 @@
+[tool.poetry]
+name = "qa-core-clickhouse-client"
+version = "0.1.0"
+description = ""
+authors = ["Oleg Khmel <oleg.khmel@outstaff.exness.com>"]
+readme = "README.md"
+homepage = "https://git.exness.io/qa-core/libs/qa-core-clickhouse-client"
+repository = "https://git.exness.io/qa-core/libs/qa-core-clickhouse-client"
+keywords = ["qa core", "quality assurance"]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[[tool.poetry.source]]
+name = "nexus"
+url = "http://nexus.prod.env/repository/pypi/simple"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+qa-core-common = "^0.1.0"
+clickhouse-driver = "^0.2.2"
+
+[tool.poetry.dev-dependencies]
+black = "22.3.0"
+autopep8 = "^1.6.0"
+flake8 = "^4.0.1"
+pre-commit = "^2.19.0"
+pylint = "^2.13.4"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 120
+skip-string-normalization = true
+target-version = ['py39']
+
+[tool.pylint.'MASTER']
+extension-pkg-whitelist = "pydantic"
+ignore = "third_party"
+jobs = 0
+suggestion-mode = "yes"
+
+[tool.pylint.'FORMAT']
+max-line-length = 120
+
+[tool.pylint.'MESSAGES CONTROL']
+disable = [
+    "missing-module-docstring",
+    "missing-class-docstring",
+    "missing-function-docstring",
+]

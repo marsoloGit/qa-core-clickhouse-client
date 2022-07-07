@@ -1,0 +1,4 @@
+include:
+  - project: 'qa-core/libs/qa-core-common'
+    ref: master
+    file: '/templates/.build-push-template.yml'

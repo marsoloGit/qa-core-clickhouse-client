@@ -47,7 +47,7 @@ with ClickhouseDBBase(config).connect() as client:
 # >> Real16
 ```
 
-To create a pydantic model from response just pass parser callable object
+To create a pydantic model from response just pass parser callable object:
 ```python
 from datetime import datetime
 from typing import Optional

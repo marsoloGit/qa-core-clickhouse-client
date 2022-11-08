@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "qa-core-clickhouse-client"
-version = "0.1.0"
+version = "0.0.0"
 description = ""
 authors = ["Oleg Khmel <oleg.khmel@outstaff.exness.com>"]
 readme = "README.md"
@@ -12,6 +12,10 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Software Development :: Quality Assurance",
 ]
+
+[tool.poetry-dynamic-versioning]
+enable = true
+pattern = 'v?(?P<base>[\d\.]+)'
 
 [[tool.poetry.source]]
 name = "nexus"
@@ -30,8 +34,8 @@ pre-commit = "^2.19.0"
 pylint = "^2.13.4"
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["poetry-core>=1.0.0", "poetry-dynamic-versioning"]
+build-backend = "poetry_dynamic_versioning.backend"
 
 [tool.black]
 line-length = 120

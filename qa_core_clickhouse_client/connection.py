@@ -24,5 +24,12 @@ class ClickhouseDBConnection(BaseDBConnection):
             database=self.config.database,
         )
 
+    def commit(self) -> None:
+        """Commit any pending transaction to the database."""
+        pass
+
+    def rollback(self) -> None:
+        pass
+
     def execute(self, cursor: DBCursorProtocol, query: str, query_params: QueryParams = None) -> None:
         cursor.execute(operation=query, parameters=query_params)

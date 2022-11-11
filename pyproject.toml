@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "qa-core-clickhouse-client"
-version = "0.0.0"
+version = "0.1.0"
 description = ""
 authors = ["Oleg Khmel <oleg.khmel@outstaff.exness.com>"]
 readme = "README.md"

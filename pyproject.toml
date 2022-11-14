@@ -23,8 +23,7 @@ url = "http://nexus.prod.env/repository/pypi/simple"
 
 [tool.poetry.dependencies]
 python = "^3.9"
-#qa-core-common = "^0.2.0a0"
-qa-core-common = { git = "https://git.exness.io/qa-core/libs/qa-core-common.git", branch = "feature/PIM-5278-db" }
+qa-core-common = "^0.2.0"
 
 [tool.poetry.dev-dependencies]
 pre-commit = "^2.19.0"

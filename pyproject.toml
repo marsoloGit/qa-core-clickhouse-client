@@ -22,16 +22,12 @@ name = "nexus"
 url = "http://nexus.prod.env/repository/pypi/simple"
 
 [tool.poetry.dependencies]
-python = "^3.8"
-qa-core-common = "^0.1.0"
-clickhouse-driver = "^0.2.2"
+python = "^3.9"
+#qa-core-common = "^0.2.0a0"
+qa-core-common = { git = "https://git.exness.io/qa-core/libs/qa-core-common.git", branch = "feature/PIM-5278-db" }
 
 [tool.poetry.dev-dependencies]
-black = "22.3.0"
-autopep8 = "^1.6.0"
-flake8 = "^4.0.1"
 pre-commit = "^2.19.0"
-pylint = "^2.13.4"
 
 [build-system]
 requires = ["poetry-core>=1.0.0", "poetry-dynamic-versioning"]
@@ -39,21 +35,13 @@ build-backend = "poetry_dynamic_versioning.backend"
 
 [tool.black]
 line-length = 120
-skip-string-normalization = true
-target-version = ['py39']
 
-[tool.pylint.'MASTER']
-extension-pkg-whitelist = "pydantic"
-ignore = "third_party"
-jobs = 0
-suggestion-mode = "yes"
-
-[tool.pylint.'FORMAT']
+[tool.flake8]
 max-line-length = 120
 
-[tool.pylint.'MESSAGES CONTROL']
-disable = [
-    "missing-module-docstring",
-    "missing-class-docstring",
-    "missing-function-docstring",
-]
+[tool.mypy]
+no_strict_optional = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+cache_dir = "\\/dev\\/null"

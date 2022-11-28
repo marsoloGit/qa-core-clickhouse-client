@@ -24,6 +24,7 @@ url = "http://nexus.prod.env/repository/pypi/simple"
 [tool.poetry.dependencies]
 python = "^3.9"
 qa-core-common = "^0.2.0"
+clickhouse-driver = "^0.2.2"
 
 [tool.poetry.dev-dependencies]
 pre-commit = "^2.19.0"

@@ -33,6 +33,7 @@ MANIFEST
 *.manifest
 *.spec
 poetry.toml
+poetry.lock
 
 # Installer logs
 pip-log.txt
